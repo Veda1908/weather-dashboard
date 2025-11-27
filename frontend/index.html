@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        #cityInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #searchBtn {
+            padding: 15px 30px;
+            background: #00b894;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #searchBtn:hover {
+            background: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .weather-section h2,
+        .searches-section h2 {
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .weather-header h3 {
+            font-size: 1.5rem;
+            color: #2d3436;
+        }
+
+        .weather-icon {
+            font-size: 3rem;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #0984e3;
+            margin-bottom: 10px;
+        }
+
+        .weather-desc {
+            font-size: 1.2rem;
+            color: #636e72;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dfe6e9;
+        }
+
+        .detail-label {
+            color: #636e72;
+            font-weight: 500;
+        }
+
+        .searches-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .clear-all-btn {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .clear-all-btn:hover {
+            background: #d63031;
+        }
+
+        .city-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .city-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .city-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .city-name {
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .city-time {
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+
+        .city-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn, .delete-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn {
+            background: #74b9ff;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #0984e3;
+        }
+
+        .delete-btn {
+            background: #ff7675;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #d63031;
+        }
+
+        .no-searches {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 40px 20px;
+            font-style: italic;
+        }
+
+        .no-weather {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 30px;
+            text-align: center;
+            color: #636e72;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather Forecast Dashboard</h1>
+            <p>Get real-time weather information for any city</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name (e.g., New York, London, Tokyo)" 
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Weather Card -->
+            <section class="weather-section">
+                <h2>Current Weather</h2>
+                <div class="no-weather" id="noWeather">
+                    Search for a city to see weather information
+                </div>
+                <div class="weather-card" id="weatherCard" style="display: none;">
+                    <div class="weather-header">
+                        <h3 id="weatherCity">-</h3>
+                        <span id="weatherIcon" class="weather-icon">-</span>
+                    </div>
+                    <div class="weather-info">
+                        <div class="weather-temp">
+                            <span id="weatherTemp">-</span>°C
+                        </div>
+                        <div class="weather-desc" id="weatherDesc">-</div>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Humidity:</span>
+                                <span id="weatherHumidity">-</span>%
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Wind Speed:</span>
+                                <span id="weatherWind">-</span> km/h
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Country:</span>
+                                <span id="weatherCountry">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Searches -->
+            <section class="searches-section">
+                <div class="section-header">
+                    <h2>Recent Searches</h2>
+                    <button id="clearAllBtn" class="clear-all-btn">Clear All</button>
+                </div>
+                <div class="city-list" id="cityList">
+                    <div class="no-searches">No recent searches</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('searchBtn').addEventListener('click', searchWeather);
+        document.getElementById('cityInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchWeather();
+        });
+        document.getElementById('clearAllBtn').addEventListener('click', clearAllSearches);
+
+        function searchWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            if (!city) return;
+
+            fetch(`http://localhost:3000/api/weather?city=${encodeURIComponent(city)}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Display weather
+                    document.getElementById('weatherCity').textContent = data.city;
+                    document.getElementById('weatherIcon').textContent = data.icon;
+                    document.getElementById('weatherTemp').textContent = data.temperature;
+                    document.getElementById('weatherDesc').textContent = data.description;
+                    document.getElementById('weatherHumidity').textContent = data.humidity;
+                    document.getElementById('weatherWind').textContent = data.windSpeed;
+                    document.getElementById('weatherCountry').textContent = data.country;
+                    
+                    document.getElementById('weatherCard').style.display = 'block';
+                    document.getElementById('noWeather').style.display = 'none';
+
+                    // Save search
+                    return fetch('http://localhost:3000/api/searches', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ city: city })
+                    });
+                })
+                .then(() => {
+                    loadRecentSearches();
+                    document.getElementById('cityInput').value = '';
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function loadRecentSearches() {
+            fetch('http://localhost:3000/api/searches')
+                .then(response => response.json())
+                .then(searches => {
+                    const cityList = document.getElementById('cityList');
+                    
+                    if (searches.length === 0) {
+                        cityList.innerHTML = '<div class="no-searches">No recent searches</div>';
+                        return;
+                    }
+
+                    cityList.innerHTML = searches.map(search => `
+                        <div class="city-item">
+                            <div class="city-info">
+                                <span class="city-name">${search.city}</span>
+                                <span class="city-time">${new Date(search.timestamp).toLocaleString()}</span>
+                            </div>
+                            <div class="city-actions">
+                                <button class="view-btn" onclick="viewSearch('${search.city}')">View</button>
+                                <button class="delete-btn" onclick="deleteSearch('${search.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function viewSearch(city) {
+            document.getElementById('cityInput').value = city;
+            searchWeather();
+        }
+
+        function deleteSearch(id) {
+            if (!confirm('Are you sure you want to delete this search?')) return;
+            
+            fetch(`http://localhost:3000/api/searches/${id}`, { method: 'DELETE' })
+                .then(() => loadRecentSearches())
+                .catch(error => console.error('Error:', error));
+        }
+
+        function clearAllSearches() {
+            if (!confirm('Are you sure you want to clear all recent searches?')) return;
+            
+            fetch('http://localhost:3000/api/searches')
+                .then(response => response.json())
+                .then(searches => {
+                    const deletePromises = searches.map(search => 
+                        fetch(`http://localhost:3000/api/searches/${search.id}`, { method: 'DELETE' })
+                    );
+                    return Promise.all(deletePromises);
+                })
+                .then(() => loadRecentSearches())
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Load searches when page loads
+        loadRecentSearches();
+    </script>
+</body>
+</html>
